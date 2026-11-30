@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import { SandboxConsole } from "./components/SandboxConsole";
+import { useState } from "react";
 import { Mark } from "./components/Mark";
 import { StatusPanel } from "./components/StatusPanel";
 import { VoiceConsole } from "./components/VoiceConsole";
@@ -34,6 +35,8 @@ export default function App() {
         onTransaction={() => setRefreshKey(v => v + 1)}
       />
 
+      <SandboxConsole onTransaction={() => setRefreshKey(v => v + 1)} />
+
       <BusinessDashboard refreshKey={refreshKey} />
 
       <StatusPanel />
@@ -44,3 +47,4 @@ export default function App() {
     </main>
   );
 }
+

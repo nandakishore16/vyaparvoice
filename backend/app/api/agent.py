@@ -29,7 +29,7 @@ def interpret(
 
     if not settings.gemini_api_key.strip():
         raise HTTPException(
-            503, "Gemini is not configured. Use structured sandbox actions."
+            503, "Gemini is not configured. Open Manual sandbox to record transactions without API keys."
         )
 
     started = perf_counter()
@@ -84,3 +84,4 @@ def interpret(
             502,
             "AI interpretation failed. No transaction was executed.",
         ) from None
+

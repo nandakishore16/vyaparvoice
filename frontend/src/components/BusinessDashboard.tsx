@@ -79,7 +79,7 @@ export function BusinessDashboard({
             {[
               ["Sales", money(summary.sales_paise)],
               ["Expenses", money(summary.expenses_paise)],
-              ["Restock costs", money(summary.restock_paise)],
+              ["Restock costs", money(summary.restock_cost_paise)],
               ["Transactions", summary.transactions],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-white/10 p-3">
@@ -150,3 +150,4 @@ export function BusinessDashboard({
     </div>
   );
 }
+

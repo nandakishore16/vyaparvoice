@@ -22,7 +22,7 @@ export type Product = {
 export type Summary = {
   sales_paise: number;
   expenses_paise: number;
-  restock_paise: number;
+  restock_cost_paise: number;
   transactions: number;
   audit_records: number;
 };
@@ -87,3 +87,4 @@ export const money = (paise: number) =>
     style: "currency",
     currency: "INR",
   }).format(paise / 100);
+
