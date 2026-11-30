@@ -1,0 +1,45 @@
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", "Noto Sans Devanagari", "Nirmala UI", "Segoe UI", sans-serif;
+  --color-ink: #1a1714;
+  --color-cream: #f3eee4;
+  --color-paper: #fffdf8;
+  --color-teal: #0e6b66;
+  --color-teal-dark: #084743;
+  --color-saffron: #c65d12;
+  --color-line: #e5d9c6;
+  --color-muted: #5e564c;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
