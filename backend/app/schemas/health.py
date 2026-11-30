@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import Literal
 
@@ -24,8 +24,9 @@ class HealthResponse(BaseModel):
     database: Literal["ok", "unavailable"]
     sandbox: bool
     voice_primary: bool = True
-    execution: Literal["disabled"] = Field(
-        default="disabled",
+    execution: Literal["confirmation_required"] = Field(
+        default="confirmation_required",
         description="Ledger execution stays disabled until a confirmed workflow exists.",
     )
     integrations: Integrations
+

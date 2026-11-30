@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { fetchHealth, type HealthResponse } from "../api/health";
 
 type PanelState =
@@ -46,7 +46,7 @@ export function StatusPanel() {
         </button>
       </div>
       <div className="mt-4" aria-live="polite">
-        {state.kind === "loading" ? <p className="text-muted">Checking the VyaparVoice API…</p> : null}
+        {state.kind === "loading" ? <p className="text-muted">Checking the VyaparVoice APIâ€¦</p> : null}
         {state.kind === "unreachable" ? (
           <p className="text-saffron">The API is unreachable. No shop data was changed.</p>
         ) : null}
@@ -65,14 +65,14 @@ function HealthDetails({ health }: { health: HealthResponse }) {
     ["Voice", health.voice_primary ? "primary" : "unavailable"],
     ["Execution", health.execution],
     ["Gemini", health.integrations.gemini.mode],
-    ["Sarvam", health.integrations.sarvam.mode],
+    ["Sarvam credentials", health.integrations.sarvam.mode],
     ["Langfuse", health.integrations.langfuse.mode],
   ] as const;
 
   return (
     <>
       <p className={health.status === "ok" ? "font-semibold text-teal" : "font-semibold text-saffron"}>
-        {health.status === "ok" ? "API connected" : "API degraded"} · version {health.version}
+        {health.status === "ok" ? "API connected" : "API degraded"} Â· version {health.version}
       </p>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
         {rows.map(([label, value]) => (
@@ -85,3 +85,4 @@ function HealthDetails({ health }: { health: HealthResponse }) {
     </>
   );
 }
+

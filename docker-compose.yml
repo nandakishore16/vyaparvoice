@@ -1,4 +1,4 @@
-name: vyaparvoice
+﻿name: vyaparvoice
 
 services:
   postgres:
@@ -23,6 +23,11 @@ services:
       context: ./backend
     environment:
       APP_ENV: sandbox
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      SARVAM_API_KEY: "${SARVAM_API_KEY:-}"
+      LANGFUSE_PUBLIC_KEY: "${LANGFUSE_PUBLIC_KEY:-}"
+      LANGFUSE_SECRET_KEY: "${LANGFUSE_SECRET_KEY:-}"
+      LANGFUSE_HOST: "${LANGFUSE_HOST:-https://cloud.langfuse.com}"
       DATABASE_URL: postgresql+psycopg://vyaparvoice:vyaparvoice@postgres:5432/vyaparvoice
       CORS_ORIGINS: http://localhost:5173,http://localhost:8080
     ports:
@@ -60,3 +65,4 @@ services:
 
 volumes:
   postgres_data:
+

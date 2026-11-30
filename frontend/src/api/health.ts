@@ -1,4 +1,4 @@
-export type ProviderStatus = {
+﻿export type ProviderStatus = {
   configured: boolean;
   mode: "sandbox" | "configured";
 };
@@ -11,7 +11,7 @@ export type HealthResponse = {
   database: "ok" | "unavailable";
   sandbox: boolean;
   voice_primary: boolean;
-  execution: "disabled";
+  execution: "confirmation_required";
   integrations: {
     gemini: ProviderStatus;
     sarvam: ProviderStatus;
@@ -48,7 +48,7 @@ function isHealthResponse(value: unknown): value is HealthResponse {
     (body.database === "ok" || body.database === "unavailable") &&
     typeof body.sandbox === "boolean" &&
     body.voice_primary === true &&
-    body.execution === "disabled" &&
+    body.execution === "confirmation_required" &&
     isProvider(providers.gemini) &&
     isProvider(providers.sarvam) &&
     isProvider(providers.langfuse)
@@ -69,3 +69,4 @@ export async function fetchHealth(signal?: AbortSignal): Promise<HealthResponse>
   }
   return body;
 }
+
