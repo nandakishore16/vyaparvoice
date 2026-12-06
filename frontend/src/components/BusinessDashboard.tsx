@@ -75,16 +75,16 @@ export function BusinessDashboard({
           <h2 className="text-lg font-semibold">Business overview</h2>
           <p className="text-xs opacity-80">All-time recorded totals</p>
 
-          <div className="mt-4 grid grid-cols-2 gap-4">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             {[
               ["Sales", money(summary.sales_paise)],
               ["Expenses", money(summary.expenses_paise)],
               ["Restock costs", money(summary.restock_cost_paise)],
               ["Transactions", summary.transactions],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-xl bg-white/10 p-3">
+              <div key={label} className="min-w-0 rounded-xl bg-white/10 p-3">
                 <p className="text-xs opacity-90">{label}</p>
-                <p className="mt-1 text-xl font-bold">{value}</p>
+                <p className="mt-1 text-lg font-bold tabular-nums [overflow-wrap:anywhere] sm:text-xl">{value}</p>
               </div>
             ))}
           </div>
@@ -105,7 +105,7 @@ export function BusinessDashboard({
         {products.map(product => (
           <div
             key={product.id}
-            className="flex justify-between gap-3 border-b border-line py-3"
+            className="grid grid-cols-[minmax(0,1fr)_minmax(0,42%)] gap-3 border-b border-line py-3 [overflow-wrap:anywhere]"
           >
             <div>
               <p className="font-semibold">{product.name}</p>
@@ -113,7 +113,7 @@ export function BusinessDashboard({
                 {money(product.price_paise)} / {product.unit}
               </p>
             </div>
-            <p className="font-semibold text-teal">
+            <p className="text-right font-semibold text-teal">
               {Number(product.stock)} {product.unit}
             </p>
           </div>
@@ -130,7 +130,7 @@ export function BusinessDashboard({
         {ledger.slice(0, 10).map((entry, index) => (
           <div
             key={entry.id || entry.transaction_id || index}
-            className="flex justify-between gap-3 border-b border-line py-3"
+            className="grid grid-cols-[minmax(0,1fr)_minmax(0,42%)] gap-3 border-b border-line py-3 [overflow-wrap:anywhere]"
           >
             <div>
               <p className="font-semibold">{entry.description}</p>
@@ -141,7 +141,7 @@ export function BusinessDashboard({
                 {new Date(entry.created_at).toLocaleString("en-IN")}
               </p>
             </div>
-            <p className="font-semibold">
+            <p className="text-right font-semibold tabular-nums">
               {money(entry.amount_paise)}
             </p>
           </div>

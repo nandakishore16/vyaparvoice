@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.router import api_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
+from app.core.reviewer import ReviewerAccess
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +42,8 @@ def create_app() -> FastAPI:
         allow_headers=["Accept", "Content-Type"],
     )
     application.include_router(api_router, prefix="/api")
+    if settings.app_env == "reviewer":
+        application.add_middleware(ReviewerAccess, settings=settings)
     return application
 
 

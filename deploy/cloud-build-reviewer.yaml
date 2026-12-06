@@ -1,0 +1,23 @@
+steps:
+  - id: api
+    name: gcr.io/cloud-builders/docker
+    args: ['build', '-t', 'asia-south1-docker.pkg.dev/$PROJECT_ID/vyaparvoice-demo/api:$BUILD_ID', 'backend']
+  - id: web
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - asia-south1-docker.pkg.dev/$PROJECT_ID/vyaparvoice-demo/web:$BUILD_ID
+      - --build-arg
+      - NGINX_CONFIG=nginx.cloud.conf
+      - --build-arg
+      - VITE_REVIEWER_MODE=true
+      - frontend
+images:
+  - asia-south1-docker.pkg.dev/$PROJECT_ID/vyaparvoice-demo/api:$BUILD_ID
+  - asia-south1-docker.pkg.dev/$PROJECT_ID/vyaparvoice-demo/web:$BUILD_ID
+timeout: 540s
+queueTtl: 300s
+options:
+  machineType: E2_STANDARD_2
+  logging: CLOUD_LOGGING_ONLY

@@ -4,3 +4,15 @@ __pycache__
 .mypy_cache
 *.py[cod]
 tests
+.env*
+*credentials*.json
+*service-account*.json
+**/.gcloud
+**/review-codes.json
+**/reviewer-accounts.json
+**/ops-database.txt
+**/ops-token.txt
+**/.pgpass
+**/pgpass.conf
+**/*.pem
+**/*.key

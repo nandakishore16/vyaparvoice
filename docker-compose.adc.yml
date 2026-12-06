@@ -1,0 +1,11 @@
+services:
+  api:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/google-adc.json
+    volumes:
+      - type: bind
+        source: "${VYAPARVOICE_ADC_FILE:-./.missing-google-adc.json}"
+        target: /run/secrets/google-adc.json
+        read_only: true
+        bind:
+          create_host_path: false

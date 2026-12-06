@@ -1,0 +1,9 @@
+{
+  "displayName": "VyaparVoice Enterprise Operations",
+  "description": "Read-only inventory, low stock, sales, audit counts, and prototype cost evidence for one synthetic retail shop.",
+  "adkAgentDefinition": {
+    "provisionedReasoningEngine": {
+      "reasoningEngine": "projects/__PROJECT__/locations/asia-south1/reasoningEngines/__RUNTIME_ID__"
+    }
+  }
+}

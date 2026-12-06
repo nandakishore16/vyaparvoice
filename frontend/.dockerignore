@@ -1,2 +1,14 @@
 node_modules
 dist
+.env*
+*credentials*.json
+*service-account*.json
+**/.gcloud
+**/review-codes.json
+**/reviewer-accounts.json
+**/ops-database.txt
+**/ops-token.txt
+**/.pgpass
+**/pgpass.conf
+**/*.pem
+**/*.key
