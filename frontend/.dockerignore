@@ -1,5 +1,8 @@
 node_modules
 dist
+.playwright
+playwright-report
+test-results
 .env*
 *credentials*.json
 *service-account*.json

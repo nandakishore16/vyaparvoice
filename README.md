@@ -1,363 +1,160 @@
-﻿# VyaparVoice
+# VyaparVoice 2.0 — Governed Multilingual Agentic AI for Retail Operations
 
-### Your voice. Your shop. Your control.
+<img src="docs/assets/banner.svg" alt="VyaparVoice 2.0. Governed Multilingual Agentic AI. Voice-driven retail operations." width="960">
 
-A voice-first agentic AI business assistant designed for Indian
-kirana merchants and small businesses.
+VyaparVoice is a cloud-deployed, voice-first prototype for Indian kirana shops. Merchants speak a sale in English, Hindi or Telugu, correct it during readback and approve the exact amount before PostgreSQL records it. Gemini Live handles native audio, LangGraph orchestrates the separate intent workflow, and Google ADK powers a read-only supervisor agent.
 
-AgenticForge AI, led by Nanda Kishore Balla, is building VyaparVoice 2.0 for the Build with Google Gemini Hackathon. The challenge is Voice-Driven Agentic Workflow Automation. The submission deadline is December 6, 2026 at 11:59 PM IST.
+[Hosted prototype](https://vyaparvoice-review-694412715054.asia-south1.run.app) · [Demo walkthrough](docs/phase4-submission.md) · [Run locally](#quick-start) · [Pinned hackathon submission](https://github.com/nandakishore16/vyaparvoice/tree/43e7d41b9af4b666c672016aacf8fe81e03b02e9)
 
-The demo follows one busy kirana checkout. A merchant checks stock, asks for a sale, interrupts the readback to correct its quantity, and reviews the final amount before confirming. The assistant uses Gemini Live native audio throughout this workflow.
+The hosted prototype requires private reviewer access and may have limited availability after evaluation.
 
-[Open the public prototype](https://vyaparvoice-review-694412715054.asia-south1.run.app) · [Reviewer walkthrough and submission handoff](docs/phase4-submission.md)
+[<img src="docs/assets/demo-thumbnail.jpg" alt="Watch the VyaparVoice 2.0 demo on YouTube" width="600">](https://youtu.be/2nbCaCogCUI)
 
-## Problem
+## Engineering highlights
 
-Small business owners frequently rely on handwritten records,
-manual calculations and fragmented bookkeeping processes.
+- **Human authorization at the write boundary.** Gemini can look up products and prepare a sale. The merchant commits the exact proposal with a separate browser confirmation.
+- **Interruptible native audio.** The browser streams 16 kHz PCM and schedules 24 kHz replies. Provider interruptions clear playback and invalidate stale proposals.
+- **Auditable writes.** Integer paise, stock validation, expiring confirmation, idempotency and atomic inventory, ledger and audit updates.
+- **Read-only supervision.** Six verified ADK tools use an IAM-protected Operations API with an isolated database.
 
-Traditional business software often requires extensive typing,
-digital literacy and familiarity with complex interfaces.
+## Business problem
 
-VyaparVoice aims to reduce these barriers through conversational
-business operations while preserving financial accuracy and
-merchant control.
+Typing into a ledger slows down a busy kirana checkout. VyaparVoice lets the merchant use voice for stock checks, sale preparation and corrections while keeping control over the final amount.
 
-## Solution
+## Solution and capabilities
 
-Merchants can use natural-language instructions to prepare
-business transactions, review the proposed action and explicitly
-confirm execution.
+| Surface | Implemented capabilities |
+| --- | --- |
+| Gemini Live counter | English, Hindi and Telugu, inventory lookup, sale preparation and correction, confirmation and cancellation |
+| Manual sandbox | Keyless structured sales, expenses and restocking using real PostgreSQL |
+| Gemini interpretation | Optional structured intent extraction and clarification through LangGraph |
+| Supervisor agent | Inventory, low stock, sales totals, aggregate audits, workflow outcomes and historical inference estimates |
 
-Examples:
+## Application screenshots
 
-- I sold 2 kilograms of rice.
-- I paid 500 rupees for electricity.
-- I purchased 10 kilograms of rice for 500 rupees.
-- I sold 5 litres of milk.
+| Gemini Live counter | Seeded inventory |
+| --- | --- |
+| [![Gemini Live counter in the keyless sandbox](docs/assets/gemini-live-counter.png)](docs/assets/gemini-live-counter.png) | [![Seeded inventory in the local shop](docs/assets/inventory.png)](docs/assets/inventory.png) |
 
-## Core Features
+The local captures include a real manual sale of 3 kg of rice for ₹180, from proposal through confirmation and the PostgreSQL ledger. [Full screenshot gallery](docs/assets/README.md)
 
-- Gemini 3.8 Live bidirectional native audio and barge-in in the retail counter.
-- English, Hindi and Telugu with a session language lock and multilingual catalogue aliases.
-- Read-only inventory listing and named product lookup from PostgreSQL.
-- Natural-language business intent extraction using Gemini.
-- Stateful agentic orchestration using LangGraph.
-- Deterministic business validation.
-- Clarification for incomplete or ambiguous instructions.
-- Explicit confirmation before financial execution.
-- Sales, expenses and inventory restocking.
-- Real-time inventory and financial dashboard.
-- PostgreSQL-backed transaction ledger.
-- Audit records and idempotency protection.
-- Langfuse workflow observability integration.
-- Structured sandbox operation without API credentials.
-- Automatic demonstration inventory initialization.
-- Docker Compose deployment.
-
-## Governed Agentic Workflow
-
-```mermaid
-flowchart TD
-    A[Speak or Type] --> B[Understand Intent]
-    B --> C[Deterministic Validation]
-    C --> D{Valid and Complete?}
-    D -->|No| E[Request Clarification]
-    E --> A
-    D -->|Yes| F[Present Proposed Action]
-    F --> G{Merchant Confirmation}
-    G -->|Cancel| H[No Financial Mutation]
-    G -->|Confirm| I[Atomic Transaction]
-    I --> J[Update Inventory and Ledger]
-    J --> K[Create Audit Record]
-    K --> L[Inform Merchant]
-```
-
-The language model interprets merchant instructions.
-Deterministic business logic controls financial execution.
-
-No financial transaction is committed without explicit
-merchant confirmation.
-
-## Technology Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite, Tailwind CSS |
-| Backend | Python, FastAPI, Pydantic |
-| Agent orchestration | LangGraph |
-| Language model | Google Gemini |
-| Active retail voice interface | Gemini Live native audio |
-| Optional speech integration | Sarvam AI |
-| Database | PostgreSQL |
-| ORM | SQLAlchemy |
-| Migrations | Alembic |
-| Observability | Langfuse |
-| Deployment | Docker Compose locally, Cloud Run and Cloud SQL for the public prototype |
-| Supervisor agent | Google ADK on managed Agent Runtime, private read-only Operations API |
-
-## System Architecture
+## System architecture
 
 ```mermaid
 flowchart LR
-    Merchant --> UI[React merchant dashboard]
-    UI <-->|PCM and counter events| API[FastAPI reviewer service]
-    API <-->|Native audio and tool calls| Live[Gemini Live]
-    API --> Gate[Deterministic validation and confirmation]
-    Sandbox[Local structured or LangGraph workflow] --> Gate
-    Gate --> Books[(Reviewer PostgreSQL databases)]
-    API -. Metadata .-> Trace[Langfuse]
-    ADK[Managed Google ADK runtime] -->|IAM and scoped token| Ops[Private Operations API]
-    Ops --> Demo[(Isolated read-only supervisor database)]
-    Enterprise[Enabled Gemini Enterprise registration] -. Runtime reference .-> ADK
+    M[Merchant] --> W[React browser]
+    W <-->|WebSocket audio and events| A[Cloud Run FastAPI reviewer service]
+    A <-->|Native audio and tool calls| L[Gemini Live on Vertex AI]
+    A --> T[Sale tools and confirmation gate]
+    T --> B[Deterministic transaction services]
+    G[LangGraph intent workflow] --> B
+    B --> P[(Reviewer PostgreSQL shops)]
+    A -.-> F[Optional Langfuse metadata]
+    S[Supervisor] --> E[Gemini Enterprise registration]
+    E -. Registered runtime reference .-> R[Managed Google ADK Agent Runtime]
+    R -->|IAM and scoped token| O[Cloud Run Operations API]
+    O --> D[(Isolated read-only supervisor database)]
+    K[Secret Manager] -.-> A
+    K -.-> O
 ```
+
+[Architecture and source map](docs/architecture.md)
+
+## Agentic workflow
+
+**Speak → Understand → Validate → Clarify → Confirm → Execute → Inform.**
+
+For the proposed sale of 5 kg of rice, interrupt the readback and request 3 kg instead. The replacement quote supersedes the first. After the corrected readback, tap **Confirm sale** and verify the receipt and audit reference.
+
+## Real-time audio architecture
+
+An AudioWorklet emits mono PCM16 at 16 kHz. FastAPI relays audio to Gemini Live over a realtime session and sends 24 kHz PCM16 replies to the browser. The Web Audio schedule drains buffered audio on a normal close and drops old-turn audio on interruption. [Audio pipeline](docs/architecture.md#native-audio-pipeline)
+
+## Transaction governance
+
+Preparation validates the product, quantity and stock and computes integer paise totals. The latest proposal is tied to the live session and a server-side confirmation token. The final write revalidates stock, stores the ledger and audit atomically and returns the committed receipt. Duplicate confirmation replays the result. [Transaction sequence](docs/architecture.md#governed-sale-sequence)
+
+## Gemini Enterprise integration
+
+The ADK agent was deployed to managed Agent Runtime and directly verified with six read-only tools. Gemini Enterprise registration was enabled. Signed-in execution through Gemini Enterprise is blocked by the standalone organization's missing Cloud Identity customer association. [Verification details](docs/phase4-enterprise.md)
+
+## Evaluation and benchmarks
+
+| Recorded evidence | Result |
+| --- | ---: |
+| Portfolio regression run | 46 backend tests with PostgreSQL available and 12 frontend tests passed |
+| Qualitative language checks | English, Hindi and Telugu |
+| Synthetic speech onset → server speech-start | 224 ms |
+| Synthetic speech onset → interruption event at test client | 258 ms |
+| Speech end → first non-silent PCM under simulated checkout noise | 1.99 s |
+| Median tool latency across six calls | 18 ms |
+| Measured corrected sale workflow | 19.91 s |
+| Chrome offline playback regression | 5,419 synthetic samples with no missing, duplicate or reordered samples |
+
+The latency results come from a synthetic checkout harness. Physical microphone-to-speaker barge-in latency remains unmeasured. [Method and reproduction](docs/phase3-evaluation.md)
+
+## Observability and unit economics
+
+The tab-local evaluation panel shows timings, outcomes and available model usage. Optional Langfuse traces capture operational metadata. The estimated inference cost was **approximately $0.03294 per successful sale**, based on four measured sessions with one successful sale. Infrastructure is excluded. [Method and pricing assumptions](docs/phase3-evaluation.md)
+
+## Technology stack
+
+![Python 3.12](https://img.shields.io/badge/Python-3.12-306998) ![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38)
+
+| Layer | Stack |
+| --- | --- |
+| Browser | React, TypeScript, Vite, Tailwind CSS, Web Audio |
+| API and AI | Python 3.12, FastAPI, Pydantic, Gemini Live, LangGraph, Google ADK |
+| Data | PostgreSQL, SQLAlchemy, Alembic |
+| Operations | Docker Compose, Cloud Run, Cloud SQL, Secret Manager, Langfuse |
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| [backend/app](backend/app) | API, agent workflows, integrations and transaction services |
+| [backend/alembic](backend/alembic) | Database migrations and demo seed |
+| [backend/enterprise_agent](backend/enterprise_agent) | Read-only ADK supervisor |
+| [frontend](frontend) | Merchant UI and audio pipeline |
+| [deploy](deploy) | Cloud manifests and managed runtime configuration |
+| [docs](docs/README.md) | Architecture, setup, evaluation and release evidence |
 
 ## Quick Start
 
-### Prerequisites
-
-- Docker Desktop or Docker Engine
-- Docker Compose
-- Git
-
-Clone this repository and enter the project directory.
-
-```bash
-git clone https://github.com/nandakishore16/vyaparvoice.git
-cd vyaparvoice
-docker compose up -d --build
-```
-
-Open:
-
-- Application: http://localhost:8080
-- API documentation: http://localhost:8000/docs
-- API health: http://localhost:8000/api/health
-
-Database migrations and demonstration inventory initialization
-run during application startup.
-
-## No API Keys Required
-
-Open the Manual sandbox section in the application.
-
-The structured sandbox supports sales, expenses and restocking
-using the actual transaction engine and PostgreSQL database.
-
-It does not simulate AI responses or financial transactions.
-
-## Enable AI Interpretation
-
-Copy `.env.example` to `.env`.
-
-Configure the following optional environment variables:
-
-```env
-GEMINI_API_KEY=
-SARVAM_API_KEY=
-LANGFUSE_PUBLIC_KEY=
-LANGFUSE_SECRET_KEY=
-LANGFUSE_HOST=https://cloud.langfuse.com
-```
-
-Restart the application:
-
-```bash
-docker compose --env-file .env up -d --build
-```
-
-Gemini credentials enable natural-language interpretation.
-
-Browser speech recognition and synthesis depend on browser,
-device, language and service availability.
-
-Sarvam adapters are included, but live Sarvam speech services
-have not been validated because provider credits were unavailable.
-
-Langfuse instrumentation is optional.
-
-Never commit the `.env` file or API credentials.
-
-## Try Gemini Live native audio
-
-The **Gemini Live counter** streams microphone audio to Vertex AI and plays Gemini's native audio reply. Choose **Governed sales** for product lookup and sale preparation, or **Audio test** for conversation without shop access. The existing transaction console and Sarvam endpoints remain available.
-
-1. Choose a Google Cloud project with billing and the Vertex AI API enabled. The ADC identity needs Vertex AI inference permissions, such as `roles/aiplatform.user` on the project.
-2. Run `gcloud auth application-default login` on the machine that runs the local API. If prompted to set a quota project, run `gcloud auth application-default set-quota-project PROJECT_ID`.
-3. Set these values in the API process environment or in the repository root `.env` for Compose.
-
-   ```env
-   GOOGLE_CLOUD_PROJECT=your-project-id
-   GOOGLE_CLOUD_LOCATION=asia-south1
-   GEMINI_LIVE_MODEL=gemini-3.8-live
-   ```
-
-   The live session handshake checks model access in the configured project and region. [Google Cloud Live model documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api)
-
-For local Docker Compose, set `VYAPARVOICE_ADC_FILE` in your shell to the absolute path of the ADC JSON. The default is under `%APPDATA%/gcloud/` on Windows or `~/.config/gcloud/` on Unix, named `application_default_credentials.json`. Run:
+From a portfolio branch or reviewed release checkout with Docker Compose v2:
 
 ```sh
-docker compose -f docker-compose.yml -f docker-compose.adc.yml up -d --build --wait
+docker compose --env-file .env.example up --build --wait
 ```
 
-The override mounts ADC read-only into the API container. Keep ADC outside the repository. Plain `docker compose up --build` still runs the keyless sandbox.
+A clean checkout also supports `docker compose up --build` without a `.env`. Open [localhost:8080](http://localhost:8080) and use **Manual sandbox** to prepare and confirm a sale against seeded inventory. [API health](http://localhost:8000/api/health) · [Developer guide](docs/development.md)
 
-On `http://localhost:8080`, choose **Start live audio** and grant microphone access. Ask for a short spoken answer, then speak again while Gemini is replying. The prior reply should stop when Gemini detects the interruption. Use **Stop live audio** to release the microphone. Microphone capture requires HTTPS or localhost.
+## Configuration and environment variables
 
-The WebSocket at `/api/voice/live` accepts binary mono little-endian PCM16 at 16 kHz and returns binary PCM16 at 24 kHz. JSON messages carry session readiness, errors and interruptions. Audio is sent to Google Cloud during a live session. [Gemini Live overview](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api) · [Audio streaming and interruptions](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams)
+[.env.example](.env.example) shows local defaults. Gemini Live uses Vertex AI application default credentials. `GEMINI_API_KEY` enables the separate intent path. Sarvam and Langfuse are optional. [Provider configuration](docs/development.md#optional-provider-setup)
 
-### Governed sales with Gemini 3.8 Live
+## Testing and continuous integration
 
-Use `GEMINI_LIVE_MODEL=gemini-3.8-live` and `GOOGLE_CLOUD_LOCATION=asia-south1` in the ADC-enabled Compose configuration. Select **Governed sales** and **Start live audio**. Ask Gemini to sell 5 kg of rice. While it is reading back the quote, say “Make that 3 kg of rice.” Once the corrected quote appears and its readback finishes, tap **Confirm sale**. The dashboard refreshes after the database commits, and **Audit evidence** shows the ledger ID, audit ID, actor and confirmation method.
+The [CI workflow](.github/workflows/ci.yml) defines isolated PostgreSQL-backed Pytest, frontend tests, TypeScript, a Vite build, Compose validation and redacted secret scanning. Standard checks use fixtures and require no cloud credentials. [Local regression commands](docs/development.md#regression-checks)
 
-Gemini can call product lookup and sale preparation. The browser's counter socket accepts only confirm and cancel commands for its current proposal ID. The underlying confirmation token stays server-side and the pending record is scoped to the live session. A new utterance or interruption invalidates the old proposal. Unsupported transactions can use the existing form.
+## Cloud deployment
 
-The API sends timings, outcomes and available provider usage to the counter panel. The optional Langfuse trace contains metadata. The counter remains a single-merchant local demo using the existing sandbox actor.
+The reviewer prototype uses Cloud Run in Mumbai and Cloud SQL PostgreSQL. The supervisor path runs on managed ADK and a separate restricted Operations API. [Deployment runbook](docs/phase4-deployment.md)
 
-The Phase 3 evaluation panel tracks browser and provider latencies, governed sales outcomes, Gemini usage and estimated inference costs. See the [evaluation methodology and manual test procedure](docs/phase3-evaluation.md).
+## Security architecture
 
-## Reviewer deployment and Enterprise Operations
+Scoped reviewer sessions, secure cookies, origin checks and database-backed admission controls protect the hosted checkout. The Operations API requires IAM access and a scoped application token and connects with a read-only role. [Trust boundaries](docs/architecture.md#security-boundaries) · [Private reporting](SECURITY.md)
 
-The public prototype runs on Cloud Run in Mumbai, revision `vyaparvoice-review-00007-jpr`. Reviewers use a code delivered privately. The page leads with the Gemini Live Counter, followed by the business overview, inventory, ledger, and evaluation dashboard. [Open the public prototype](https://vyaparvoice-review-694412715054.asia-south1.run.app)
+## Known limitations
 
-The browser sends mono 16 kHz PCM over a WebSocket. It buffers Gemini's 24 kHz output with a 100–220 ms target, schedules it on the audio clock, drains buffered audio on disconnect, and clears pending playback on a confirmed interruption. FastAPI validates catalogue, stock and exact paise totals. Cloud SQL PostgreSQL stores the confirmed ledger, stock update, and audit record in one transaction. Core local workflows use LangGraph, and optional Langfuse traces contain metadata. [Deployment runbook](docs/phase4-deployment.md)
+This production-oriented prototype serves synthetic shops. Gemini Live governs sales, while expenses and restocking use the structured workflow. Hosted sessions are bounded. Sarvam verification was limited by provider credits. GST filing, payments and bank integration are outside the current scope.
 
-Each reviewer code is scoped to an isolated synthetic shop. The authenticated gateway uses a Secure, HttpOnly, SameSite Strict cookie, Origin checks, and rate limits. PostgreSQL enforces the durable per-shop admission budget and one simultaneous Live session per shop. The service allows two concurrent Live sessions per instance and up to 120 seconds per session. Credentials and reviewer codes are distributed privately.
+## Future roadmap
 
-The separate supervisor path uses Google ADK on Mumbai Agent Runtime, an IAM-authenticated Operations API with a scoped application token, and a read-only PostgreSQL role on an isolated supervisor database. Direct authenticated runtime invocation verified six tools covering inventory, low stock, sales totals, aggregate audits, workflow outcomes, and historical inference estimates. Gemini Enterprise registration is enabled in the global app. **Signed-in execution through Gemini Enterprise remains blocked** because the standalone organization lacks the Cloud Identity customer association required for Google Identity setup. [Enterprise evidence and limitation](docs/phase4-enterprise.md)
+- Broader multilingual clarification and hands-free approval with explicit authorization.
+- Multi-merchant identity, onboarding and Udhaar.
+- Physical microphone-to-speaker interruption measurements across devices and network conditions.
 
-### Reviewer demonstration
+## Author and acknowledgements
 
-1. Open the public prototype, enter the code shared privately, and allow the microphone.
-2. In **Governed sales**, ask for rice stock. Request 5 kg of rice, interrupt the readback, and correct it to 3 kg.
-3. Review the new total and tap **Confirm sale**. Compare the receipt and audit reference with the ledger and stock. Ask to confirm the same sale again to demonstrate receipt replay. Prepare a separate draft and cancel it if time permits.
-4. Open the evaluation panel for sample counts, method, and unit economics. Choose **Stop live audio** when finished.
-
-See the [submission handoff](docs/phase4-submission.md) for the reviewer script and evidence checklist.
-
-## Demonstration Inventory
-
-| Product | Initial Stock | Unit Price |
-|---|---:|---:|
-| Rice | 50 kg | INR 60/kg |
-| Sugar | 30 kg | INR 45/kg |
-| Milk | 20 litres | INR 30/litre |
-| Biscuits | 100 pieces | INR 10/piece |
-| Cooking Oil | 25 litres | INR 150/litre |
-
-## API Endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | /api/health | Application health |
-| GET | /api/products | Inventory |
-| POST | /api/agent/interpret | AI intent interpretation |
-| POST | /api/actions/prepare | Prepare structured action |
-| POST | /api/actions/confirm | Confirm and execute |
-| POST | /api/actions/cancel | Cancel pending action |
-| GET | /api/ledger | Transaction history |
-| GET | /api/summary | Financial summary |
-| POST | /api/voice/transcribe | Optional Sarvam STT |
-| POST | /api/voice/speak | Optional Sarvam TTS |
-| WS | /api/voice/live | Gemini Live audio test |
-
-## Financial Safety and Governance
-
-- Monetary values are represented as integer paise.
-- Product quantities and stock levels are validated.
-- Ambiguous instructions require clarification.
-- Pending actions require explicit confirmation.
-- Confirmation tokens expire.
-- Idempotency keys protect against duplicate execution.
-- Inventory, ledger and audit updates are transactional.
-- Provider failures do not authorize financial mutations.
-
-## Verified Demonstration Results
-
-| Phase 3 synthetic measurement | Result |
-|---|---:|
-| Injected speech onset to server speech-start signal | 224 ms |
-| Injected speech onset to interruption event received by the test client | 258 ms |
-| Speech end to first non-silent PCM with +10 dB checkout noise | 1.99 s |
-| Median tool time, 6 calls | 18 ms |
-| Corrected sale from speech start to commit | 19.91 s |
-| Estimated inference per successful sale, 4 sessions and 1 successful sale | $0.03294 |
-
-The interruption measurement ends at event delivery. Physical microphone-to-speaker cancellation remains unmeasured. Sample counts were insufficient for p95. The cost cohort includes unsuccessful and cancelled work. It projects to $3.29, $32.94 and $329.42 for 100, 1,000 and 10,000 successful sales at the observed mix. Hosting and Enterprise licensing are separate.
-
-Physical listening and functional playback verification passed in English, Hindi and Telugu. The physical check is qualitative. A separate Chrome offline-render test verified 5,419 synthetic PCM samples in order without an internal playback gap. The tab-local dashboard distinguishes missing samples from zero and keeps detailed measurement boundaries, assumptions and sample counts in collapsed sections. [Evaluation methods and limitations](docs/phase3-evaluation.md)
-
-## Regression checks
-
-Use Python 3.12 and Node.js 24. From `backend/`, activate a dedicated virtual environment and set `VYAPARVOICE_TEST_DATABASE_URL` to an isolated disposable PostgreSQL database for the PostgreSQL-specific checks.
-
-```sh
-python -m pip install -r requirements-dev.txt -r requirements-adk.txt
-python -m pytest
-```
-
-From `frontend/`:
-
-```sh
-npm ci
-node --test tests/*.test.mjs
-npm run typecheck
-npm run build
-```
-
-## Project Structure
-
-```text
-vyaparvoice/
-├── backend/
-│   ├── alembic/
-│   ├── app/
-│   │   ├── agents/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── db/
-│   │   ├── integrations/
-│   │   ├── schemas/
-│   │   └── services/
-│   └── tests/
-├── frontend/
-│   └── src/
-├── docker-compose.yml
-├── .env.example
-├── AGENTS.md
-└── README.md
-```
-
-## Current Limitations
-
-This is a hackathon MVP, not a production accounting system.
-
-- One synthetic shop per assigned reviewer code in the staged deployment. Local Compose remains a single-shop sandbox.
-- The reviewer profile is designed for a short hackathon demonstration with bounded usage.
-- Browser-dependent speech recognition.
-- Sarvam live speech services require available credits.
-- Limited transaction types.
-- No GST filing, payment processing or bank integration.
-
-## Future Roadmap
-
-- Multilingual conversational clarification.
-- Voice-based confirmation.
-- Udhaar and customer credit management.
-- GST-ready invoicing.
-- WhatsApp integration.
-- Offline-first mobile experience.
-- Multi-merchant authentication.
-- Advanced business analytics.
-
-## Vision
-
-Make digital business operations accessible to small merchants
-through natural voice interaction, trustworthy AI and
-deterministic financial execution.
-
-## Team
-
-AgenticForge AI. Team leader Nanda Kishore Balla.
-
-GitHub: https://github.com/nandakishore16
+Built by [Nanda Kishore Balla](https://github.com/nandakishore16), AgenticForge AI, for the Build with Google Gemini Hackathon. [Submission handoff](docs/phase4-submission.md)

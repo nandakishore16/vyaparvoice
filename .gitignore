@@ -34,3 +34,6 @@ pgpass.conf
 *.key
 deploy/generated/
 deploy/staging-local/
+.playwright/
+playwright-report/
+test-results/

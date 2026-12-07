@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-labelledby="title">
+  <title id="title">VyaparVoice 2.0 — Governed Multilingual Agentic AI</title>
+  <rect width="960" height="240" rx="24" fill="#102b27"/>
+  <path d="M718 120h22l12-26 19 53 21-80 22 104 19-68 15 36 14-19h30" fill="none" stroke="#81e2b9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="48" y="95" font-size="52" font-weight="700" fill="#f4fff9">VyaparVoice 2.0</text>
+    <text x="50" y="145" font-size="27" font-weight="600" fill="#a8edcd">Governed Multilingual Agentic AI</text>
+    <text x="50" y="181" font-size="21" fill="#d3e8e0">Voice-driven retail operations</text>
+  </g>
+</svg>

@@ -8,7 +8,7 @@ Submission deadline December 6, 2026, 11:59 PM IST.
 | --- | --- |
 | Prototype brief | VyaparVoice helps a kirana cashier check stock and prepare a sale while serving customers. During readback the cashier can interrupt and correct the quantity in English, Hindi or Telugu. A verified quote becomes a PostgreSQL sale only when the cashier confirms. The receipt is replayable with one stock decrement and one audit record. |
 | Working public prototype | [VyaparVoice reviewer access](https://vyaparvoice-review-694412715054.asia-south1.run.app). Enter the reviewer code supplied privately. |
-| Public GitHub repository | [nandakishore16/vyaparvoice](https://github.com/nandakishore16/vyaparvoice). Submission changes are local pending an explicit commit and push approval. |
+| Public GitHub repository | [Commit-pinned hackathon submission](https://github.com/nandakishore16/vyaparvoice/tree/43e7d41b9af4b666c672016aacf8fe81e03b02e9). |
 | Viewable 1–2 minute demo video | Attach the final recording and verify the link opens for someone without edit access. |
 | Build journey | Started with deterministic validation, explicit confirmation, idempotency and Langfuse. The judges' feedback led to a focused kirana checkout, Gemini Live native audio, spoken correction, multilingual inventory tools and measured unit economics. Phase 4 added scoped reviewer access and a separate Google ADK supervisor agent. |
 | Final PDF presentation | Attach the final PDF and verify the link opens for someone without edit access. |
