@@ -1,0 +1,41 @@
+export type CounterLanguage = "en" | "hi" | "te";
+
+export const counterCopy = {
+  en: {
+    confirm: "Confirm sale", cancel: "Cancel", total: "Total", expires: "Expires at",
+    recorded: "Sale recorded", replayed: "Sale already recorded", audit: "Audit evidence",
+    correcting: "Previous proposal invalidated. Listening for the correction.",
+    replaced: "Previous proposal invalidated.", cancelled: "Sale cancelled.",
+    ready: "Review the sale, then confirm.", inStock: "In stock",
+    uncertain: "Connection ended while processing. Check the ledger before retrying.",
+    sendFailed: "The command could not be sent. Check the connection and try again.",
+    connectionLost: "The live connection ended. Start a new session to retry.",
+    microphoneError: "Microphone audio is unavailable. Check permissions and the selected device, then retry.",
+    audioError: "Live audio stopped. Start a new session to retry.",
+    units: { kg: "kg", litre: "litre", piece: "piece" },
+  },
+  hi: {
+    confirm: "बिक्री की पुष्टि करें", cancel: "रद्द करें", total: "कुल", expires: "समय सीमा",
+    recorded: "बिक्री दर्ज हुई", replayed: "बिक्री पहले ही दर्ज है", audit: "ऑडिट विवरण",
+    correcting: "पिछला प्रस्ताव रद्द हुआ। सुधार बताएं।", replaced: "पिछला प्रस्ताव रद्द हुआ।",
+    cancelled: "बिक्री रद्द हुई।", ready: "बिक्री की जानकारी देखें और पुष्टि करें।", inStock: "स्टॉक में",
+    uncertain: "कनेक्शन टूट गया। दोबारा कोशिश से पहले बही देखें।",
+    sendFailed: "निर्देश भेजा नहीं जा सका। कनेक्शन देखें और फिर कोशिश करें।",
+    connectionLost: "लाइव कनेक्शन बंद हुआ। दोबारा कोशिश के लिए नया सत्र शुरू करें।",
+    microphoneError: "माइक्रोफ़ोन उपलब्ध नहीं है। अनुमति और चुना हुआ उपकरण देखें।",
+    audioError: "लाइव ऑडियो बंद हुआ। दोबारा कोशिश के लिए नया सत्र शुरू करें।",
+    units: { kg: "किलो", litre: "लीटर", piece: "पीस" },
+  },
+  te: {
+    confirm: "అమ్మకాన్ని నిర్ధారించండి", cancel: "రద్దు చేయండి", total: "మొత్తం", expires: "గడువు",
+    recorded: "అమ్మకం నమోదైంది", replayed: "అమ్మకం ఇప్పటికే నమోదైంది", audit: "ఆడిట్ వివరాలు",
+    correcting: "మునుపటి ప్రతిపాదన రద్దయింది. సవరణ చెప్పండి.", replaced: "మునుపటి ప్రతిపాదన రద్దయింది.",
+    cancelled: "అమ్మకం రద్దయింది.", ready: "అమ్మకం వివరాలు చూసి నిర్ధారించండి.", inStock: "స్టాకులో",
+    uncertain: "కనెక్షన్ తెగిపోయింది. మళ్లీ ప్రయత్నించే ముందు లెడ్జర్ చూడండి.",
+    sendFailed: "ఆదేశం పంపలేకపోయాం. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.",
+    connectionLost: "లైవ్ కనెక్షన్ ముగిసింది. మళ్లీ ప్రయత్నించడానికి కొత్త సెషన్ ప్రారంభించండి.",
+    microphoneError: "మైక్రోఫోన్ అందుబాటులో లేదు. అనుమతి, ఎంచుకున్న పరికరాన్ని తనిఖీ చేయండి.",
+    audioError: "లైవ్ ఆడియో ఆగింది. మళ్లీ ప్రయత్నించడానికి కొత్త సెషన్ ప్రారంభించండి.",
+    units: { kg: "కిలోలు", litre: "లీటర్లు", piece: "వస్తువులు" },
+  },
+};

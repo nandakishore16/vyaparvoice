@@ -1,10 +1,11 @@
 ﻿from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.db.session import get_db
-from app.db.models import Product, LedgerEntry, AuditLog
+from app.db.models import Product, LedgerEntry
+from app.services.business_reads import business_summary, product_row
 from app.schemas.business import (
     PrepareActionRequest,
     ConfirmActionRequest,
@@ -23,16 +24,7 @@ def products(db: Session = Depends(get_db)):
         select(Product).order_by(Product.name)
     ).all()
 
-    return [
-        {
-            "id": p.id,
-            "name": p.name,
-            "unit": p.unit,
-            "stock": str(p.stock),
-            "price_paise": p.price_paise,
-        }
-        for p in rows
-    ]
+    return [product_row(product) for product in rows]
 
 
 @router.post("/actions/prepare")
@@ -78,34 +70,4 @@ def ledger(db: Session = Depends(get_db)):
 
 @router.get("/summary")
 def summary(db: Session = Depends(get_db)):
-    rows = db.execute(
-        select(
-            LedgerEntry.entry_type,
-            func.sum(LedgerEntry.amount_paise),
-            func.count(LedgerEntry.id),
-        ).group_by(LedgerEntry.entry_type)
-    ).all()
-
-    totals = {
-        kind: {"amount_paise": int(amount), "count": count}
-        for kind, amount, count in rows
-    }
-
-    return {
-        "scope": "all_time",
-        "sales_paise": totals.get("sale", {}).get(
-            "amount_paise", 0
-        ),
-        "expenses_paise": totals.get("expense", {}).get(
-            "amount_paise", 0
-        ),
-        "restock_cost_paise": totals.get("restock", {}).get(
-            "amount_paise", 0
-        ),
-        "transactions": sum(
-            value["count"] for value in totals.values()
-        ),
-        "audit_records": db.scalar(
-            select(func.count(AuditLog.id))
-        ),
-    }
+    return business_summary(db)

@@ -43,6 +43,7 @@ export async function api<T>(
 ): Promise<T> {
   const response = await fetch(`/api${path}`, {
     method: body === undefined ? "GET" : "POST",
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
     },

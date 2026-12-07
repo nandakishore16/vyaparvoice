@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic idempotency key in the invalid-confirmation regression"
+condition = "AND"
+regexTarget = "line"
+paths = ['(^|/)backend/tests/test_live_counter\.py$']
+regexes = ['^\s*req = ConfirmActionRequest\(confirmation_token=second_token, idempotency_key="[^"]+", confirmed=True\)\s*$']

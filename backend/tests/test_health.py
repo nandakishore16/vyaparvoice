@@ -15,7 +15,7 @@ def test_health_ok_reports_sandbox_without_claiming_execution(client: TestClient
     assert body["database"] == "ok"
     assert body["sandbox"] is True
     assert body["voice_primary"] is True
-    assert body["execution"] == "disabled"
+    assert body["execution"] == "confirmation_required"
     assert body["integrations"]["gemini"] == {"configured": False, "mode": "sandbox"}
     assert body["integrations"]["sarvam"] == {"configured": False, "mode": "sandbox"}
     assert body["integrations"]["langfuse"] == {"configured": False, "mode": "sandbox"}
@@ -33,7 +33,7 @@ def test_health_degrades_when_database_is_unavailable() -> None:
     body = response.json()
     assert body["status"] == "degraded"
     assert body["database"] == "unavailable"
-    assert body["execution"] == "disabled"
+    assert body["execution"] == "confirmation_required"
 
 
 def test_openapi_lists_health() -> None:

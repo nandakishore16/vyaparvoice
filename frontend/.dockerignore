@@ -1,2 +1,17 @@
 node_modules
 dist
+.playwright
+playwright-report
+test-results
+.env*
+*credentials*.json
+*service-account*.json
+**/.gcloud
+**/review-codes.json
+**/reviewer-accounts.json
+**/ops-database.txt
+**/ops-token.txt
+**/.pgpass
+**/pgpass.conf
+**/*.pem
+**/*.key

@@ -1,0 +1,44 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: vyaparvoice-operations
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/minScale: "0"
+    run.googleapis.com/maxScale: "1"
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "1"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/cloudsql-instances: "__PROJECT__:asia-south1:vyaparvoice-demo-pg"
+    spec:
+      serviceAccountName: vyaparvoice-ops-api@__PROJECT__.iam.gserviceaccount.com
+      containerConcurrency: 4
+      timeoutSeconds: 20
+      containers:
+        - image: __API_IMAGE_DIGEST__
+          command: ["uvicorn"]
+          args: ["app.api.operations:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+          ports:
+            - containerPort: 8080
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: vyaparvoice-ops-database
+                  key: "__OPERATIONS_DATABASE_VERSION__"
+            - name: OPERATIONS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: vyaparvoice-ops-token
+                  key: "__OPERATIONS_TOKEN_VERSION__"
+  traffic:
+    - latestRevision: true
+      percent: 100
